@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#de4689">
+<title>Laços de Esperança | Rede do Câncer</title>
+<style>
+:root{--p:#de4689;--p2:#e56b9f;--d:#702052;--ink:#45283f;--line:#f1c4da}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#fff6fb,#f8d7e8);font-family:system-ui,'Trebuchet MS',sans-serif;color:var(--ink)}
+button{font:inherit;cursor:pointer;border:0}
+.app{max-width:1120px;margin:auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;padding:8px 4px 16px}
+.brand{display:flex;gap:10px;align-items:center;color:var(--d);font-weight:900}
+.ribbon{font-size:40px;color:var(--p)}
+.brand small{display:block;font-size:10px;letter-spacing:2px;color:#9a6683}
+.tools{display:flex;gap:8px}
+.btn,.primary,.secondary{border-radius:13px;padding:11px 15px;font-weight:850}
+.btn{background:white;border:1px solid var(--line);color:var(--d)}
+main{background:#fffafd;border:1px solid var(--line);border-radius:25px;overflow:hidden;box-shadow:0 18px 55px #843b641c}
+.hero{padding:clamp(25px,5vw,52px);color:white;background:linear-gradient(115deg,#521641,#98245f 62%,#de4689);position:relative;overflow:hidden}
+.hero:after{content:'♡';position:absolute;right:5%;top:-70px;font-size:290px;color:#ffffff12}
+.eyebrow{font-size:11px;letter-spacing:3px;color:#ffd7e8;font-weight:900}
+.hero h1{font-size:clamp(40px,7vw,68px);line-height:.96;margin:12px 0;letter-spacing:-3px}
+.hero h1 em{color:#ffc9df}
+.hero p{max-width:610px;line-height:1.6;color:#ffeaf3}
+.primary{background:white;color:#92235d;box-shadow:0 4px 0 #e8a9c8}
+.secondary{background:#ffffff20;color:white;border:1px solid #ffffff70}
+.content{padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{padding:19px;background:white;border:1px solid var(--line);border-radius:18px}
+.panel h2{font-size:17px;color:var(--d);margin:0 0 13px}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.level{background:#fff7fb;border:2px solid var(--line);padding:12px 8px;text-align:left;border-radius:13px;color:var(--d)}
+.level b,.level small{display:block}
+.level small{font-size:11px;color:#946c85;margin-top:5px}
+.level.active{border-color:var(--p);background:#ffe5f1;box-shadow:0 0 0 3px #de46891a}
+.stars{color:#e4a52c}
+.mission{display:flex;align-items:center;gap:10px;padding:8px;margin:5px 0;background:#fff6fa;border-radius:12px}
+.num{width:31px;height:31px;display:grid;place-items:center;border-radius:10px;background:#f8d7e7;color:#96285f;font-weight:900}
+.mission b{font-size:13px}
+.mission small{display:block;color:#98758a;font-size:11px}
+footer{padding:0 22px 20px;color:#98758a;font-size:11px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hidden{display:none!important}
+.screen{padding:18px}
+.bar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.stat{padding:9px 12px;border-radius:11px;background:#ffedf5;border:1px solid var(--line);color:var(--d);font-weight:900;font-size:13px}
+.stat span{color:var(--p)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:13px}
+.board{border:2px solid #efb9d3;border-radius:18px;overflow:hidden;background:#cbe3f7}
+.board canvas{display:block;width:100%;height:auto;aspect-ratio:800/480;touch-action:none}
+.side{display:grid;align-content:start;gap:10px}
+.box{background:white;border:1px solid var(--line);border-radius:16px;padding:14px}
+.box h3{margin:0 0 7px;color:var(--d);font-size:15px}
+.box p{margin:0;color:#805e74;font-size:13px;line-height:1.5}
+.progress{height:8px;background:#f8e0eb;border-radius:10px;margin:12px 0 5px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--p),#ff9bc4);width:0;transition:width .25s ease}
+.actions{display:flex;gap:7px;margin-top:10px}
+.actions button{background:#fbe5ef;color:#822252;border-radius:10px;padding:9px;font-weight:800}
+.pad{display:grid;grid-template-columns:repeat(3,42px);gap:5px;justify-content:center;margin:12px}
+.pad button{height:39px;background:#fce4ef;color:#872354;border:1px solid var(--line);border-radius:10px;font-weight:900}
+.pad button:nth-child(1){grid-column:2}
+.pad button:nth-child(2){grid-column:1;grid-row:2}
+.pad button:nth-child(3){grid-column:2;grid-row:2}
+.pad button:nth-child(4){grid-column:3;grid-row:2}
+.key-list{list-style:none;padding:0;margin:10px 0 6px;display:grid;gap:5px;font-size:12px;color:#6e4b62}
+.key-list li{display:flex;align-items:center;gap:7px;background:#fff6fa;border:1px solid #f7d9e8;border-radius:9px;padding:5px 8px}
+.key-badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;background:#fce4ef;border:1px solid var(--line);border-radius:6px;color:var(--d);font-weight:900;font-size:11px}
+.hint{text-align:center;font-size:11px!important}
+.overlay{position:fixed;inset:0;background:#2d102bcc;display:grid;place-items:center;padding:16px;z-index:9}
+.modal{max-width:490px;width:100%;background:#fff9fc;border:2px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 25px 70px #20091f55}
+.modal h2{margin:0 0 8px;color:var(--d)}
+.modal p{line-height:1.6;color:#79566e}
+.modal button{margin:5px 5px 0 0}
+.modal .primary{background:var(--p);color:white;box-shadow:0 4px 0 #a52a65}
+.options{display:grid;gap:8px;margin:14px 0}
+.options button{padding:12px;text-align:left;border-radius:11px;background:#ffedf5;border:1px solid var(--line);color:var(--d);font-weight:750}
+.toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#49153e;color:white;border-radius:12px;padding:11px 16px;z-index:12;font-weight:800}
+.tag{display:inline-block;background:#fff0c5;color:#765016;border-radius:30px;padding:5px 9px;font-size:11px;font-weight:900}
+@media(max-width:760px){
+  .content{grid-template-columns:1fr}
+  .layout{grid-template-columns:1fr}
+  .side{grid-template-columns:1fr 1fr}
+  .side .box:first-child{grid-column:1/-1}
+}
+@media(max-width:460px){
+  .side{grid-template-columns:1fr}
+  .side .box:first-child{grid-column:auto}
+  .levels{grid-template-columns:1fr}
+  .app{padding:8px}
+  .hero{padding:25px}
+  .screen{padding:10px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <span class="ribbon">🎗</span>
+      <div>REDE DO CÂNCER<small>FORÇA • FÉ • ESPERANÇA</small></div>
+    </div>
+    <div class="tools">
+      <button class="btn" id="sound">♫ Som: ligado</button>
+      <button class="btn" id="help">? Ajuda</button>
+    </div>
+  </header>
+  <main>
+    <section id="home">
+      <div class="hero">
+        <div class="eyebrow">AVENTURA • CONHECIMENTO • SOLIDARIEDADE</div>
+        <h1>Laços de <em>Esperança</em></h1>
+        <p>Uma jornada interativa para conhecer o trabalho da Rede do Câncer, descobrir formas de ajudar e espalhar informação confiável. Cada pequena atitude faz diferença.</p>
+        <button class="primary" id="start">▶ Começar jornada</button>
+        <button class="secondary" id="how">Como jogar</button>
+      </div>
+      <div class="content">
+        <section class="panel">
+          <h2>Selecione a dificuldade</h2>
+          <div class="levels" id="levels">
+            <button class="level active" data-d="facil"><b>🌷 Fácil</b><small>Mais tempo, mais vidas</small><div class="stars">★☆☆</div></button>
+            <button class="level" data-d="medio"><b>💗 Médio</b><small>Desafio equilibrado</small><div class="stars">★★☆</div></button>
+            <button class="level" data-d="dificil"><b>🔥 Difícil</b><small>Menos tempo, obstáculos rápidos</small><div class="stars">★★★</div></button>
+          </div>
+          <p style="font-size:12px">A dificuldade altera tempo, quantidade de itens, velocidade dos obstáculos e vidas disponíveis.</p>
+        </section>
+        <section class="panel">
+          <h2>Campanha com 9 fases</h2>
+          <div id="missionList"></div>
+        </section>
+      </div>
+      <footer>
+        <span>Jogo educativo • Não substitui orientação médica.</span>
+        <span>Protótipo conceitual baseado no briefing da Rede do Câncer.</span>
+      </footer>
+    </section>
+
+    <section id="game" class="screen hidden">
+      <div class="bar">
+        <button class="btn" id="back">← Menu</button>
+        <div class="stat">FASE <span id="num">1</span>/9 · <span id="diff">FÁCIL</span></div>
+        <div class="stat">♥ <span id="lives">3</span></div>
+        <div class="stat">★ <span id="score">0</span></div>
+        <div class="stat">⏱ <span id="time">60</span>s</div>
+      </div>
+      <div class="layout">
+        <div class="board">
+          <canvas id="canvas" width="800" height="480" aria-label="Área do jogo"></canvas>
+        </div>
+        <aside class="side">
+          <div class="box">
+            <h3 id="title">Missão 1</h3>
+            <p id="desc"></p>
+            <div class="progress"><i id="fill"></i></div>
+            <small id="count" style="color:#8c6680;font-weight:800">0 itens</small>
+            <div class="actions">
+              <button id="pause">Ⅱ Pausar</button>
+              <button id="restart">↻ Reiniciar fase</button>
+            </div>
+          </div>
+          <div class="box">
+            <h3>Controles</h3>
+            <p>Colete os símbolos e evite as nuvenzinhas emburradas:</p>
+            <ul class="key-list">
+              <li><span class="key-badge">▲</span><span><b>Seta cima / W:</b> Move para cima</span></li>
+              <li><span class="key-badge">▼</span><span><b>Seta baixo / S:</b> Move para baixo</span></li>
+              <li><span class="key-badge">◀</span><span><b>Seta esquerda / A:</b> Move para a esquerda</span></li>
+              <li><span class="key-badge">▶</span><span><b>Seta direita / D:</b> Move para a direita</span></li>
+            </ul>
+            <div class="pad">
+              <button data-m="up" aria-label="Mover para cima">▲</button>
+              <button data-m="left" aria-label="Mover para a esquerda">◀</button>
+              <button data-m="down" aria-label="Mover para baixo">▼</button>
+              <button data-m="right" aria-label="Mover para a direita">▶</button>
+            </div>
+            <p class="hint">No celular, toque nos direcionais acima.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="modal" class="hidden"></div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+(()=>{
+  const $=id=>document.getElementById(id), c=$('canvas'), x=c.getContext('2d');
+
+  // Definição das 9 fases da campanha educativa
+  const stages=[
+    ['Conheça a Rede','Encontre os corações pelo caminho e descubra a sede da instituição.','💗'],
+    ['Cesta solidária','Ajude a organizar uma cesta de alimentos para uma família.','🥫'],
+    ['Cuidado que acolhe','Encontre itens de apoio que fazem parte das ações da ONG.','🧴'],
+    ['Rede de voluntários','Espalhe convites e encontre pessoas dispostas a colaborar.','🤝'],
+    ['Informação confiável','Desvie dos boatos e encontre mensagens educativas.','📚'],
+    ['Campanha comunitária','Percorra a praça e reúna símbolos para uma campanha.','🎗️'],
+    ['Feira solidária','Ajude a divulgar produtos e iniciativas da instituição.','🧁'],
+    ['Mutirão de esperança','Conecte doadores, voluntários e pontos de apoio.','✨'],
+    ['Grande corrente do bem','Enfrente a desinformação com conhecimento e solidariedade.','🏆']
+  ];
+
+  // Configurações de dificuldade
+  const cfg={
+    facil:{name:'FÁCIL',time:80,need:4,speed:1.25,enemy:.48,lives:4},
+    medio:{name:'MÉDIO',time:60,need:5,speed:1.8,enemy:.85,lives:3},
+    dificil:{name:'DIFÍCIL',time:45,need:6,speed:2.25,enemy:1.25,lives:2}
+  };
+
+  let diff='facil', stage=0, score=0, lives=3, time=60;
+  let items=[], foes=[], p={x:260,y:345,dir:1,moving:false,animFrame:0}, particles=[];
+  let keys={}, touch={}, active=false, paused=false, frame=0, last=0, sound=true, audio=null;
+
+  /* MÚSICA DE FUNDO SINTETIZADA SUAVE E DELICADA */
+  let bgMusicInterval = null;
+  let bgNoteStep = 0;
+  const calmMelody = [
+    349.23, 440.00, 523.25, 659.25, 523.25, 440.00,
+    349.23, 523.25, 659.25, 698.46, 659.25, 523.25,
+    440.00, 523.25, 659.25, 880.00, 659.25, 523.25,
+    349.23, 440.00, 523.25, 440.00, 349.23, 293.66
+  ];
+
+  function playCalmMusicStep() {
+    if (!sound || !active || paused) return;
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state === 'suspended') { audio.resume(); }
+      const freq = calmMelody[bgNoteStep % calmMelody.length];
+      bgNoteStep++;
+      let osc = audio.createOscillator();
+      let gain = audio.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audio.currentTime);
+      gain.gain.setValueAtTime(0.012, audio.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 0.7);
+      osc.connect(gain);
+      gain.connect(audio.destination);
+      osc.start();
+      osc.stop(audio.currentTime + 0.7);
+    } catch (e) {}
+  }
+
+  function startBgMusic() {
+    stopBgMusic();
+    bgNoteStep = 0;
+    bgMusicInterval = setInterval(playCalmMusicStep, 420);
+  }
+
+  function stopBgMusic() {
+    if (bgMusicInterval) {
+      clearInterval(bgMusicInterval);
+      bgMusicInterval = null;
+    }
+  }
+
+  // Renderiza lista de missões no menu inicial
+  $('missionList').innerHTML=stages.map((s,i)=>
+    `<div class="mission">
+      <div class="num">${String(i+1).padStart(2,'0')}</div>
+      <div>
+        <b>${s[0]}</b>
+        <small>${['Exploração e acolhimento','Arrecadação de alimentos','Apoio e cuidado','Participação comunitária','Combate à desinformação','Conscientização','Divulgação de produtos','Trabalho em rede','Missão final'][i]}</small>
+      </div>
+    </div>`
+  ).join('');
+
+  function tone(f=650,d=.1){
+    if(!sound)return;
+    try{
+      audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+      let o=audio.createOscillator(), g=audio.createGain();
+      o.frequency.value=f;
+      g.gain.setValueAtTime(.06,audio.currentTime);
+      g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);
+      o.connect(g);
+      g.connect(audio.destination);
+      o.start();
+      o.stop(audio.currentTime+d);
+    }catch(e){}
+  }
+
+  function toast(t){
+    $('toast').textContent=t;
+    $('toast').classList.remove('hidden');
+    setTimeout(()=>$('toast').classList.add('hidden'),1700);
+  }
+
+  function modal(title,body,buttons=''){
+    $('modal').innerHTML=`<div class="overlay"><div class="modal"><h2>${title}</h2>${body}${buttons}</div></div>`;
+    $('modal').classList.remove('hidden');
+  }
+
+  function close(){
+    $('modal').classList.add('hidden');
+    $('modal').innerHTML='';
+  }
+
+  function need(){
+    return cfg[diff].need+(stage===8?0:Math.floor(stage/2));
+  }
+
+  function start(){
+    stage=0;
+    score=0;
+    lives=cfg[diff].lives;
+    begin();
+  }
+
+  // Posiciona itens e obstáculos ao redor da praça isométrica (evitando o centro da fonte)
+  function getSafePlazaPoint(index, total) {
+    const spots = [
+      {x: 185, y: 245},
+      {x: 310, y: 185},
+      {x: 495, y: 185},
+      {x: 615, y: 245},
+      {x: 565, y: 365},
+      {x: 400, y: 405},
+      {x: 215, y: 365},
+      {x: 135, y: 295}
+    ];
+    const base = spots[index % spots.length];
+    return {
+      x: base.x + (Math.random() - 0.5) * 24,
+      y: base.y + (Math.random() - 0.5) * 18
+    };
+  }
+
+  function begin(){
+    close();
+    $('home').classList.add('hidden');
+    $('game').classList.remove('hidden');
+    time=Math.max(32,cfg[diff].time-(stage===8?0:stage*3));
+    p={x:275,y:365,dir:1,moving:false,animFrame:0};
+    items=[];
+    foes=[];
+    particles=[];
+
+    let n=need();
+    for(let i=0;i<n;i++){
+      const pt = getSafePlazaPoint(i, n);
+      items.push({x:pt.x, y:pt.y, got:false, seed:Math.random()*100});
+    }
+
+    let en=(stage===8?1:Math.min(1+Math.floor(stage/2),4))+(diff==='dificil'?1:0);
+    const foeStarts = [
+      {x: 400, y: 175},
+      {x: 590, y: 285},
+      {x: 480, y: 380},
+      {x: 205, y: 270},
+      {x: 530, y: 210}
+    ];
+    for(let i=0;i<en;i++){
+      const fs = foeStarts[i % foeStarts.length];
+      foes.push({
+        x: fs.x,
+        y: fs.y,
+        dx:(Math.random()>.5?1:-1)*cfg[diff].enemy,
+        dy:(Math.random()>.5?1:-1)*cfg[diff].enemy,
+        seed: Math.random() * 10
+      });
+    }
+
+    $('num').textContent=stage+1;
+    $('diff').textContent=cfg[diff].name;
+    $('lives').textContent=lives;
+    $('score').textContent=score;
+    $('time').textContent=time;
+    $('title').textContent=stages[stage][0];
+    $('desc').textContent=stages[stage][1]+' Colete '+n+' símbolos.';
+    update();
+    active=true;
+    paused=false;
+    $('pause').textContent='Ⅱ Pausar';
+    last=performance.now();
+    cancelAnimationFrame(frame);
+    frame=requestAnimationFrame(loop);
+    tone(520);
+    startBgMusic();
+  }
+
+  function update(){
+    let got=items.filter(i=>i.got).length;
+    $('fill').style.width=(got/need()*100)+'%';
+    $('count').textContent=`${got}/${need()} símbolos coletados`;
+  }
+
+  /* =========================================================================
+     CENÁRIO KAWAII PASTEL: PRAÇA ISOMÉTRICA ENCANTADORA
+     Inspirado na arte de referência com céu azul bebê, nuvens fofas sorridentes,
+     prédios pastel desfocados, praça com meio-fio rosa e jardim central de coração
+     ========================================================================= */
+  function drawIsometricCity(g) {
+    const t = Date.now() * 0.001;
+
+    // 1. Céu Azul Bebê com transição suave para horizonte pastel
+    const skyGrad = g.createLinearGradient(0, 0, 0, 220);
+    skyGrad.addColorStop(0, '#9ad7f8');
+    skyGrad.addColorStop(0.65, '#d5effc');
+    skyGrad.addColorStop(1, '#fff3f8');
+    g.fillStyle = skyGrad;
+    g.fillRect(0, 0, 800, 480);
+
+    // 2. Raios de sol suaves e mágicos vindo do topo
+    g.save();
+    const sunBeam = g.createLinearGradient(0, 0, 450, 320);
+    sunBeam.addColorStop(0, 'rgba(255, 255, 255, 0.35)');
+    sunBeam.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    g.fillStyle = sunBeam;
+    g.beginPath();
+    g.moveTo(0, 0);
+    g.lineTo(290, 0);
+    g.lineTo(540, 350);
+    g.lineTo(140, 350);
+    g.closePath();
+    g.fill();
+    g.restore();
+
+    // 3. Prédios pastel suaves e desfocados ao fundo (Silhueta da cidade acolhedora)
+    const buildings = [
+      {x: 15, y: 78, w: 68, h: 115, wall: '#e8d7e6', roof: '#f4b8ce'},
+      {x: 92, y: 102, w: 58, h: 95, wall: '#f8e6d8', roof: '#f7c1b3'},
+      {x: 175, y: 58, w: 72, h: 130, wall: '#dce9f5', roof: '#b8d7f0'},
+      {x: 255, y: 88, w: 64, h: 105, wall: '#f3dce6', roof: '#eab3cb'},
+      {x: 495, y: 82, w: 66, h: 105, wall: '#f6e4d6', roof: '#f0bfa8'},
+      {x: 685, y: 65, w: 70, h: 125, wall: '#f5dbe5', roof: '#edaec7'},
+      {x: 745, y: 95, w: 60, h: 105, wall: '#dfeaf4', roof: '#b7d4ec'}
+    ];
+    buildings.forEach(b => {
+      g.save();
+      g.globalAlpha = 0.72;
+      // Corpo do prédio
+      g.fillStyle = b.wall;
+      g.beginPath();
+      g.roundRect(b.x, b.y, b.w, b.h, [8, 8, 0, 0]);
+      g.fill();
+      // Telhado pastel
+      g.fillStyle = b.roof;
+      g.beginPath();
+      g.roundRect(b.x - 3, b.y - 6, b.w + 6, 14, 6);
+      g.fill();
+      // Janelinhas delicadas
+      g.fillStyle = 'rgba(255, 255, 255, 0.75)';
+      for (let wy = b.y + 18; wy < b.y + b.h - 28; wy += 22) {
+        g.beginPath();
+        g.roundRect(b.x + 12, wy, 14, 14, 3);
+        g.roundRect(b.x + b.w - 26, wy, 14, 14, 3);
+        g.fill();
+      }
+      g.restore();
+    });
+
+    // 4. Nuvens fofas rosa-claro com rostinhos sorridentes no céu
+    function drawCuteSkyCloud(cx, cy, scale, hasFace) {
+      g.save();
+      const floatX = Math.sin(t * 0.6 + cx * 0.01) * 6;
+      g.translate(cx + floatX, cy);
+      g.scale(scale, scale);
+
+      // Sombra interna fofa
+      g.fillStyle = '#f8cfe0';
+      g.beginPath();
+      g.arc(-28, 8, 22, 0, Math.PI * 2);
+      g.arc(0, 6, 26, 0, Math.PI * 2);
+      g.arc(28, 8, 22, 0, Math.PI * 2);
+      g.roundRect(-34, 4, 68, 24, 12);
+      g.fill();
+
+      // Corpo da nuvem rosa bebê
+      g.fillStyle = '#ffeaf3';
+      g.beginPath();
+      g.arc(-26, 4, 21, 0, Math.PI * 2);
+      g.arc(-4, -10, 26, 0, Math.PI * 2);
+      g.arc(24, 2, 22, 0, Math.PI * 2);
+      g.roundRect(-32, 0, 64, 24, 12);
+      g.fill();
+
+      // Contorno suave
+      g.strokeStyle = '#f2bfd5';
+      g.lineWidth = 2;
+      g.stroke();
+
+      if (hasFace) {
+        // Olhinhos
+        g.fillStyle = '#6c495b';
+        g.beginPath();
+        g.arc(-10, 6, 2.5, 0, Math.PI * 2);
+        g.arc(10, 6, 2.5, 0, Math.PI * 2);
+        g.fill();
+        // Bochechas rosadas
+        g.fillStyle = '#ff9ec4';
+        g.beginPath();
+        g.ellipse(-16, 10, 4, 2.2, 0, 0, Math.PI * 2);
+        g.ellipse(16, 10, 4, 2.2, 0, 0, Math.PI * 2);
+        g.fill();
+        // Sorrisinho
+        g.strokeStyle = '#6c495b';
+        g.lineWidth = 1.8;
+        g.beginPath();
+        g.arc(0, 7, 4, 0.15 * Math.PI, 0.85 * Math.PI);
+        g.stroke();
+      }
+      g.restore();
+    }
+
+    drawCuteSkyCloud(125, 58, 1.05, true);
+    drawCuteSkyCloud(320, 42, 0.55, false);
+    drawCuteSkyCloud(565, 38, 0.52, true);
+    drawCuteSkyCloud(685, 62, 1.0, true);
+
+    // 5. Gramado verde-menta pastel ao redor da praça
+    const grassGrad = g.createLinearGradient(0, 145, 0, 480);
+    grassGrad.addColorStop(0, '#d9f2d9');
+    grassGrad.addColorStop(1, '#bfe6c3');
+    g.fillStyle = grassGrad;
+    g.fillRect(0, 148, 800, 332);
+
+    // 6. Grande Praça Isométrica (Losango com cantos arredondados e borda rosa pastel)
+    function tracePlazaDiamond(offsetY = 0, shrink = 0) {
+      g.beginPath();
+      g.moveTo(400, 128 + offsetY + shrink * 0.5);
+      g.quadraticCurveTo(412, 128 + offsetY + shrink * 0.5, 738 - shrink, 275 + offsetY);
+      g.quadraticCurveTo(752 - shrink, 282 + offsetY, 738 - shrink, 290 + offsetY);
+      g.lineTo(425, 456 + offsetY - shrink * 0.5);
+      g.quadraticCurveTo(400, 468 + offsetY - shrink * 0.5, 375, 456 + offsetY - shrink * 0.5);
+      g.lineTo(62 + shrink, 290 + offsetY);
+      g.quadraticCurveTo(48 + shrink, 282 + offsetY, 62 + shrink, 275 + offsetY);
+      g.closePath();
+    }
+
+    // Base 3D da calçada (profundidade isométrica rosa)
+    g.fillStyle = '#e5a8be';
+    tracePlazaDiamond(14, 0);
+    g.fill();
+
+    // Borda externa rosa pastel
+    g.fillStyle = '#f8cddc';
+    tracePlazaDiamond(0, 0);
+    g.fill();
+    g.strokeStyle = '#d896b0';
+    g.lineWidth = 2.5;
+    g.stroke();
+
+    // Piso interno da praça em creme/areia clara
+    g.fillStyle = '#fcf6ee';
+    tracePlazaDiamond(0, 18);
+    g.fill();
+    g.strokeStyle = '#e8c4d2';
+    g.lineWidth = 2;
+    g.stroke();
+
+    // Textura de pedrinhas de calçamento (cobblestones delicadas)
+    g.save();
+    tracePlazaDiamond(0, 20);
+    g.clip();
+    g.strokeStyle = 'rgba(218, 182, 196, 0.45)';
+    g.lineWidth = 1.2;
+    for (let row = 135; row < 465; row += 14) {
+      const shift = (row % 28 === 0) ? 11 : 0;
+      for (let col = 65; col < 735; col += 22) {
+        g.beginPath();
+        g.roundRect(col + shift, row, 18, 10, 4);
+        g.stroke();
+      }
+    }
+
+    // Caminhos de entrada na parte inferior (esquerda e direita do bico frontal)
+    g.fillStyle = '#f8cddc';
+    g.beginPath();
+    g.moveTo(275, 405);
+    g.lineTo(315, 385);
+    g.lineTo(385, 422);
+    g.lineTo(345, 442);
+    g.closePath();
+    g.fill();
+    g.strokeStyle = '#d896b0';
+    g.stroke();
+
+    g.beginPath();
+    g.moveTo(525, 405);
+    g.lineTo(485, 385);
+    g.lineTo(415, 422);
+    g.lineTo(455, 442);
+    g.closePath();
+    g.fill();
+    g.stroke();
+    g.restore();
+
+    // 7. SEDE DA "REDE DO CÂNCER" NO CANTO SUPERIOR DIREITO DA PRAÇA
+    drawHeadquarters(g, 585, 132);
+
+    // 8. GRANDE JARDIM CENTRAL EM FORMATO DE CORAÇÃO COM FLORES E FONTE
+    drawHeartGardenAndFountain(g, 400, 275, t);
+
+    // 9. BANCOS DE PRAÇA FOFOS (COM SORRISINHOS), PESSOAS E CACHORRINHO
+    // Banco superior esquerdo com mãe, criança e ursinho
+    drawCuteBench(g, 245, 195, -0.45, 'family');
+    // Banco superior direito vazio
+    drawCuteBench(g, 535, 192, 0.45, 'empty');
+    // Banco inferior esquerdo com casal conversando
+    drawCuteBench(g, 205, 365, 0.48, 'couple1');
+    // Banco inferior direito com casal e cachorrinho corgi
+    drawCuteBench(g, 595, 365, -0.48, 'couple2');
+
+    // 10. POSTES DE LUZ DELICADOS COM LUZ QUENTE
+    drawCuteLampPost(g, 165, 222);
+    drawCuteLampPost(g, 400, 148);
+    drawCuteLampPost(g, 635, 222);
+
+    // 11. CEREJEIRAS FLORIDAS EM TONS DE ROSA COM LUZINHAS PENDURADAS
+    drawKawaiiSakuraTree(g, 108, 252, 1.05);
+    drawKawaiiSakuraTree(g, 692, 252, 1.05);
+    drawKawaiiSakuraTree(g, 330, 152, 0.62);
+
+    // 12. Pétalas de cerejeira flutuando suavemente pelo ar
+    g.fillStyle = 'rgba(255, 150, 195, 0.72)';
+    for (let p = 0; p < 14; p++) {
+      let px = (p * 63 + t * 22) % 800;
+      let py = (90 + p * 27 + Math.sin(t * 1.4 + p) * 18) % 360 + 95;
+      g.beginPath();
+      g.ellipse(px, py, 3.8, 2.1, t + p, 0, Math.PI * 2);
+      g.fill();
+    }
+
+    // 13. Elementos desfocados em primeiro plano nos cantos inferiores (profundidade artística)
+    g.save();
+    g.globalAlpha = 0.45;
+    g.fillStyle = '#b9c9d8';
+    g.beginPath();
+    g.roundRect(-20, 415, 125, 85, 22);
+    g.fill();
+    g.fillStyle = '#e7b9c8';
+    g.beginPath();
+    g.roundRect(695, 415, 125, 85, 22);
+    g.fill();
+    g.restore();
+  }
+
+  // Desenha a sede fofa da REDE DO CÂNCER
+  function drawHeadquarters(g, hx, hy) {
+    g.save();
+    g.translate(hx, hy);
+
+    // Sombra no chão
+    g.fillStyle = 'rgba(130, 75, 105, 0.16)';
+    g.beginPath();
+    g.ellipse(0, 32, 62, 18, 0.25, 0, Math.PI * 2);
+    g.fill();
+
+    // Parede principal do prédio (perspectiva isométrica suave)
+    g.fillStyle = '#fff9fc';
+    g.strokeStyle = '#c892aa';
+    g.lineWidth = 2;
+    g.beginPath();
+    g.roundRect(-52, -26, 104, 54, 10);
+    g.fill();
+    g.stroke();
+
+    // Telhado arredondado rosa pastel
+    g.fillStyle = '#eeb2c8';
+    g.beginPath();
+    g.roundRect(-56, -38, 112, 20, 10);
+    g.fill();
+    g.stroke();
+
+    // Medalhão superior com coração
+    g.fillStyle = '#fff7fa';
+    g.beginPath();
+    g.arc(0, -34, 15, 0, Math.PI * 2);
+    g.fill();
+    g.stroke();
+
+    // Coraçãozinho no medalhão
+    g.fillStyle = '#f279a6';
+    g.beginPath();
+    g.moveTo(0, -28);
+    g.bezierCurveTo(-9, -35, -9, -43, 0, -38);
+    g.bezierCurveTo(9, -43, 9, -35, 0, -28);
+    g.fill();
+
+    // Faixa com o nome REDE DO CÂNCER
+    g.fillStyle = '#fce3ee';
+    g.beginPath();
+    g.roundRect(-46, -16, 92, 14, 4);
+    g.fill();
+    g.fillStyle = '#9c3b68';
+    g.font = 'bold 8.5px system-ui';
+    g.textAlign = 'center';
+    g.fillText('REDE DO CÂNCER', 0, -6);
+
+    // Portinha central dupla
+    g.fillStyle = '#e6f3fc';
+    g.strokeStyle = '#b9889e';
+    g.lineWidth = 1.5;
+    g.beginPath();
+    g.roundRect(-13, 4, 26, 24, [4, 4, 0, 0]);
+    g.fill();
+    g.stroke();
+    g.beginPath();
+    g.moveTo(0, 4);
+    g.lineTo(0, 28);
+    g.stroke();
+
+    // Janelas laterais
+    g.beginPath();
+    g.roundRect(-38, 6, 16, 14, 3);
+    g.roundRect(22, 6, 16, 14, 3);
+    g.fill();
+    g.stroke();
+
+    // Laço rosa grande decorativo na frente à direita
+    g.save();
+    g.translate(46, 18);
+    g.strokeStyle = '#f076a5';
+    g.lineWidth = 4.5;
+    g.lineCap = 'round';
+    g.beginPath();
+    g.moveTo(-7, 12);
+    g.quadraticCurveTo(-5, -6, 0, -9);
+    g.quadraticCurveTo(5, -6, 7, 12);
+    g.stroke();
+    g.fillStyle = '#ffd54f';
+    g.beginPath();
+    g.arc(0, 9, 2.5, 0, Math.PI * 2);
+    g.fill();
+    g.restore();
+
+    g.restore();
+  }
+
+  // Desenha o grande canteiro central em formato de coração com flores coloridas e fonte
+  function drawHeartGardenAndFountain(g, cx, cy, t) {
+    g.save();
+    g.translate(cx, cy);
+
+    // Função auxiliar para desenhar o contorno isométrico de coração
+    function traceHeart(scaleX, scaleY, offsetY = 0) {
+      g.beginPath();
+      g.moveTo(0, 56 * scaleY + offsetY);
+      g.bezierCurveTo(
+        -95 * scaleX, 18 * scaleY + offsetY,
+        -118 * scaleX, -42 * scaleY + offsetY,
+        -52 * scaleX, -52 * scaleY + offsetY
+      );
+      g.bezierCurveTo(
+        -20 * scaleX, -56 * scaleY + offsetY,
+        -4 * scaleX, -36 * scaleY + offsetY,
+        0, -24 * scaleY + offsetY
+      );
+      g.bezierCurveTo(
+        4 * scaleX, -36 * scaleY + offsetY,
+        20 * scaleX, -56 * scaleY + offsetY,
+        52 * scaleX, -52 * scaleY + offsetY
+      );
+      g.bezierCurveTo(
+        118 * scaleX, -42 * scaleY + offsetY,
+        95 * scaleX, 18 * scaleY + offsetY,
+        0, 56 * scaleY + offsetY
+      );
+      g.closePath();
+    }
+
+    // Degrau inferior do canteiro (efeito 3D)
+    g.fillStyle = '#e7a9bf';
+    traceHeart(1.26, 1.08, 12);
+    g.fill();
+    g.strokeStyle = '#c988a0';
+    g.lineWidth = 2;
+    g.stroke();
+
+    // Degrau superior rosa claro
+    g.fillStyle = '#f8cddc';
+    traceHeart(1.22, 1.04, 3);
+    g.fill();
+    g.stroke();
+
+    // Gramado interno do coração
+    g.fillStyle = '#b9e3b8';
+    traceHeart(1.08, 0.92, 2);
+    g.fill();
+    g.strokeStyle = '#8ec28d';
+    g.lineWidth = 1.8;
+    g.stroke();
+
+    // Milhares de florzinhas pastel preenchendo o jardim de coração
+    const flowerPalette = ['#ffb3d1', '#fff3a8', '#ffffff', '#ffd1a9', '#e5c2f7', '#ff8cb8'];
+    for (let i = 0; i < 68; i++) {
+      const angle = (i * 2.39996); // Espiral áurea
+      const radius = Math.sqrt(i / 68);
+      const fx = Math.cos(angle) * radius * 88;
+      const fy = Math.sin(angle) * radius * 42 - 4;
+      // Evita desenhar flores bem em cima da fonte central
+      if (Math.hypot(fx, fy + 4) < 34) continue;
+
+      const col = flowerPalette[i % flowerPalette.length];
+      g.fillStyle = col;
+      g.beginPath();
+      g.arc(fx, fy, 4.2, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = '#ffe066';
+      g.beginPath();
+      g.arc(fx, fy, 1.5, 0, Math.PI * 2);
+      g.fill();
+    }
+
+    // Fonte de água delicada no centro do coração
+    g.save();
+    g.translate(0, -6);
+
+    // Base da fonte
+    g.fillStyle = '#f4c2d5';
+    g.strokeStyle = '#c587a0';
+    g.lineWidth = 2;
+    g.beginPath();
+    g.ellipse(0, 4, 34, 17, 0, 0, Math.PI * 2);
+    g.fill();
+    g.stroke();
+
+    // Água azul cristalina
+    g.fillStyle = '#9be0fc';
+    g.beginPath();
+    g.ellipse(0, 1, 28, 13, 0, 0, Math.PI * 2);
+    g.fill();
+
+    // Ondinhas animadas na água
+    const ripple = (Math.sin(t * 3) + 1) * 0.5;
+    g.strokeStyle = 'rgba(255, 255, 255, 0.75)';
+    g.lineWidth = 1.4;
+    g.beginPath();
+    g.ellipse(0, 1, 12 + ripple * 10, 5 + ripple * 4, 0, 0, Math.PI * 2);
+    g.stroke();
+
+    // Coluna central da fonte
+    g.fillStyle = '#fbe3ed';
+    g.beginPath();
+    g.roundRect(-5, -14, 10, 15, 4);
+    g.fill();
+    g.stroke();
+
+    // Jatos d'água em arco
+    const sprayH = 14 + Math.sin(t * 5) * 2.5;
+    g.strokeStyle = '#ffffff';
+    g.lineWidth = 2.4;
+    g.lineCap = 'round';
+    g.beginPath();
+    g.moveTo(0, -13);
+    g.quadraticCurveTo(-11, -13 - sprayH, -15, 0);
+    g.moveTo(0, -13);
+    g.quadraticCurveTo(11, -13 - sprayH, 15, 0);
+    g.stroke();
+
+    g.restore();
+    g.restore();
+  }
+
+  // Desenha os bancos de praça fofos (com rostinhos sorridentes na madeira!)
+  function drawCuteBench(g, bx, by, angle, occupants) {
+    g.save();
+    g.translate(bx, by);
+
+    // Sombra
+    g.fillStyle = 'rgba(120, 70, 95, 0.16)';
+    g.beginPath();
+    g.ellipse(0, 12, 34, 10, angle * 0.4, 0, Math.PI * 2);
+    g.fill();
+
+    g.rotate(angle * 0.35);
+
+    // Pés do banco
+    g.fillStyle = '#a86b82';
+    g.fillRect(-24, 2, 5, 11);
+    g.fillRect(19, 2, 5, 11);
+
+    // Assento
+    g.fillStyle = '#e8b4c4';
+    g.strokeStyle = '#b4788e';
+    g.lineWidth = 1.6;
+    g.beginPath();
+    g.roundRect(-28, -2, 56, 8, 4);
+    g.fill();
+    g.stroke();
+
+    // Encosto do banco
+    g.fillStyle = '#f2c6d4';
+    g.beginPath();
+    g.roundRect(-26, -15, 52, 11, 5);
+    g.fill();
+    g.stroke();
+
+    // Rostinho fofo no encosto do banco
+    g.fillStyle = '#8d5a70';
+    g.beginPath();
+    g.arc(-8, -10, 1.4, 0, Math.PI * 2);
+    g.arc(8, -10, 1.4, 0, Math.PI * 2);
+    g.fill();
+    g.strokeStyle = '#8d5a70';
+    g.lineWidth = 1.2;
+    g.beginPath();
+    g.arc(0, -8, 4, 0.15 * Math.PI, 0.85 * Math.PI);
+    g.stroke();
+
+    // Ocupantes decorativos dos bancos
+    if (occupants !== 'empty') {
+      const people = occupants === 'family' ? [-10, 10] : occupants === 'couple1' ? [-11, 11] : [-12, 8];
+      people.forEach((px, i) => {
+        g.fillStyle = i ? '#f3c6a8' : '#d99bb5';
+        g.beginPath(); g.arc(px, -25, 6, 0, Math.PI * 2); g.fill();
+        g.fillStyle = i ? '#9d6a85' : '#6e597e';
+        g.beginPath(); g.roundRect(px - 6, -20, 12, 15, 5); g.fill();
+      });
+      if (occupants === 'couple2') {
+        g.fillStyle = '#d69a78'; g.beginPath(); g.ellipse(24, -13, 7, 5, 0, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#68465a'; g.beginPath(); g.arc(21, -18, 4, 0, Math.PI * 2); g.arc(27, -18, 4, 0, Math.PI * 2); g.fill();
+      }
+    }
+    g.restore();
+  }
+
+  function drawCuteLampPost(g, px, py) {
+    g.save(); g.translate(px, py);
+    g.fillStyle = 'rgba(100,70,90,.15)'; g.beginPath(); g.ellipse(0, 5, 13, 5, 0, 0, Math.PI*2); g.fill();
+    g.strokeStyle = '#9c7188'; g.lineWidth = 4; g.beginPath(); g.moveTo(0, 2); g.lineTo(0, -34); g.stroke();
+    g.fillStyle = '#f9dce8'; g.strokeStyle = '#c18ba4'; g.lineWidth = 1.5;
+    g.beginPath(); g.arc(0, -40, 10, Math.PI, 0); g.lineTo(8, -32); g.lineTo(-8, -32); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = '#ffeaa3'; g.beginPath(); g.arc(0, -35, 4, 0, Math.PI*2); g.fill();
+    g.restore();
+  }
+
+  function drawKawaiiSakuraTree(g, tx, ty, scale=1) {
+    g.save(); g.translate(tx, ty); g.scale(scale, scale);
+    g.fillStyle = 'rgba(90,80,80,.14)'; g.beginPath(); g.ellipse(0, 5, 28, 9, 0, 0, Math.PI*2); g.fill();
+    g.fillStyle = '#ad806e'; g.beginPath(); g.roundRect(-5, -34, 10, 40, 4); g.fill();
+    const clusters=[[-16,-42], [0,-52], [16,-42], [-4,-34], [13,-29], [-20,-29]];
+    clusters.forEach((v,i)=>{g.fillStyle=['#f7bfd5','#ffd6e5','#f3aeca'][i%3];g.beginPath();g.arc(v[0],v[1],13,0,Math.PI*2);g.fill();g.fillStyle='#fff0a8';g.beginPath();g.arc(v[0]+2,v[1]-1,2,0,Math.PI*2);g.fill();});
+    g.restore();
+  }
+
+  function drawPlayer(g) {
+    g.save(); g.translate(p.x, p.y + Math.sin(frame * .16) * (p.moving ? 2 : 0));
+    g.fillStyle='rgba(85,65,90,.18)'; g.beginPath(); g.ellipse(0,15,13,5,0,0,Math.PI*2); g.fill();
+    // corpo/personagem com roupa rosa e laço
+    g.fillStyle='#de4689'; g.beginPath(); g.roundRect(-9,-3,18,17,7); g.fill();
+    g.fillStyle='#ffe1ed'; g.beginPath(); g.arc(0,-12,10,0,Math.PI*2); g.fill();
+    g.strokeStyle='#b87891'; g.lineWidth=1.2; g.stroke();
+    g.fillStyle='#593b50'; g.beginPath(); g.arc(-3,-13,1.4,0,Math.PI*2); g.arc(3,-13,1.4,0,Math.PI*2); g.fill();
+    g.strokeStyle='#9c5472'; g.beginPath(); g.arc(0,-10,3,.15*Math.PI,.85*Math.PI); g.stroke();
+    g.fillStyle='#f07eaa'; g.beginPath(); g.arc(-6,-21,4,0,Math.PI*2); g.arc(2,-22,4,0,Math.PI*2); g.fill();
+    g.restore();
+  }
+
+  function drawCollectible(g, item) {
+    const bob=Math.sin(frame*.08+item.seed)*4;
+    g.save(); g.translate(item.x,item.y-8+bob);
+    g.fillStyle='rgba(90,70,90,.15)';g.beginPath();g.ellipse(0,13,11,4,0,0,Math.PI*2);g.fill();
+    g.font='25px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(stages[stage][2],0,0);
+    g.restore();
+  }
+
+  function drawEnemy(g, foe) {
+    g.save();g.translate(foe.x,foe.y+Math.sin(frame*.08+foe.seed)*3);
+    g.fillStyle='rgba(80,65,90,.16)';g.beginPath();g.ellipse(0,13,18,5,0,0,Math.PI*2);g.fill();
+    g.fillStyle='#d7d4e5';g.strokeStyle='#9990ad';g.lineWidth=1.5;
+    g.beginPath();g.arc(-10,0,10,Math.PI,0);g.arc(0,-5,13,Math.PI,0);g.arc(11,0,10,Math.PI,0);g.lineTo(21,8);g.quadraticCurveTo(0,17,-21,8);g.closePath();g.fill();g.stroke();
+    g.fillStyle='#5b4c67';g.beginPath();g.arc(-5,4,1.8,0,Math.PI*2);g.arc(5,4,1.8,0,Math.PI*2);g.fill();
+    g.strokeStyle='#5b4c67';g.beginPath();g.moveTo(-3,10);g.lineTo(3,10);g.stroke();
+    g.restore();
+  }
+
+  function drawScene() {
+    drawIsometricCity(x);
+    items.forEach(it=>{if(!it.got)drawCollectible(x,it);});
+    foes.forEach(f=>drawEnemy(x,f));
+    drawPlayer(x);
+    // instrução discreta dentro do cenário
+    x.save();x.fillStyle='rgba(255,255,255,.78)';x.beginPath();x.roundRect(12,12,190,28,10);x.fill();
+    x.fillStyle='#7b4565';x.font='bold 12px system-ui';x.textAlign='left';x.fillText('Colete os símbolos da missão!',22,31);x.restore();
+  }
+
+  function movePlayer(dt) {
+    let dx=0,dy=0;
+    if(keys.ArrowLeft||keys.a||touch.left)dx--;
+    if(keys.ArrowRight||keys.d||touch.right)dx++;
+    if(keys.ArrowUp||keys.w||touch.up)dy--;
+    if(keys.ArrowDown||keys.s||touch.down)dy++;
+    if(dx&&dy){dx*=.7071;dy*=.7071;}
+    p.moving=!!(dx||dy);
+    if(dx)p.dir=dx>0?1:-1;
+    const speed=cfg[diff].speed*2.2;
+    p.x=Math.max(75,Math.min(725,p.x+dx*speed*dt*60));
+    p.y=Math.max(150,Math.min(430,p.y+dy*speed*dt*60));
+    if(p.moving)p.animFrame++;
+  }
+
+  function loseLife() {
+    lives--; $('lives').textContent=lives; tone(180,.18);
+    if(lives<=0){active=false;stopBgMusic();modal('Fim da tentativa','<p>As nuvenzinhas conseguiram atrapalhar o caminho. Você pode tentar novamente!</p>', '<button class="primary" onclick="document.getElementById(\'restart\').click()">Tentar novamente</button> <button class="btn" onclick="document.getElementById(\'back\').click()">Voltar ao menu</button>');}
+  }
+
+  function updateGame(dt) {
+    movePlayer(dt);
+    foes.forEach(f=>{
+      f.x+=f.dx*dt*60; f.y+=f.dy*dt*60;
+      if(f.x<90||f.x>710)f.dx*=-1;
+      if(f.y<155||f.y>425)f.dy*=-1;
+      const dist=Math.hypot(p.x-f.x,p.y-f.y);
+      if(dist<25 && !f.hitCooldown){f.hitCooldown=45;loseLife();}
+      if(f.hitCooldown)f.hitCooldown--;
+    });
+    items.forEach(it=>{
+      if(!it.got&&Math.hypot(p.x-it.x,p.y-it.y)<27){it.got=true;score+=10;$('score').textContent=score;tone(760,.08);toast('Símbolo coletado! +10 pontos');update();}
+    });
+    if(items.every(it=>it.got)){
+      active=false;stopBgMusic();
+      if(stage<8){
+        modal('Missão concluída!','<p>'+stages[stage][0]+' concluída. Você espalhou mais um laço de esperança!</p>', '<button class="primary" id="nextStage">Próxima fase →</button>');
+        $('nextStage').addEventListener('click',()=>{stage++;begin();});
+      } else {
+        modal('Grande corrente do bem!','<p>Você concluiu as 9 fases e fez parte dessa jornada de informação, acolhimento e solidariedade.</p><p><b>Pontuação final: '+score+'</b></p>','<button class="primary" id="finishHome">Voltar ao início</button>');
+        $('finishHome').addEventListener('click',()=>{close();$('game').classList.add('hidden');$('home').classList.remove('hidden');});
+      }
+    }
+  }
+
+  function loop(now) {
+    if(!active)return;
+    const dt=Math.min((now-last)/1000,.05);last=now;
+    if(!paused){
+      time-=dt;
+      if(time<=0){time=0;$('time').textContent='0';active=false;stopBgMusic();modal('Tempo esgotado','<p>O tempo desta missão terminou. Tente novamente para continuar a jornada.</p>','<button class="primary" id="retryTime">Tentar novamente</button> <button class="btn" id="menuTime">Menu</button>');$('retryTime').addEventListener('click',begin);$('menuTime').addEventListener('click',()=>{$('game').classList.add('hidden');$('home').classList.remove('hidden');close();});return;}
+      $('time').textContent=Math.ceil(time);
+      updateGame(dt);
+    }
+    drawScene();
+    if(active)frame=requestAnimationFrame(loop);
+  }
+
+  // Eventos e controles
+  $('start').addEventListener('click',start);
+  $('how').addEventListener('click',()=>modal('Como jogar','<p>Use as setas do teclado ou W, A, S e D para caminhar pela praça. No celular, use os botões direcionais. Colete todos os símbolos da missão e evite as nuvenzinhas.</p><p>Você tem vidas limitadas e um tempo para completar cada fase.</p>','<button class="primary" id="closeHelp">Entendi</button>'));
+  $('help').addEventListener('click',()=>$('how').click());
+  $('modal').addEventListener('click',e=>{if(e.target.id==='closeHelp')close();});
+  $('back').addEventListener('click',()=>{active=false;stopBgMusic();cancelAnimationFrame(frame);close();$('game').classList.add('hidden');$('home').classList.remove('hidden');});
+  $('pause').addEventListener('click',()=>{if(!active)return;paused=!paused;$('pause').textContent=paused?'▶ Continuar':'Ⅱ Pausar';if(paused)stopBgMusic();else startBgMusic();last=performance.now();});
+  $('restart').addEventListener('click',()=>{if(lives<=0)lives=cfg[diff].lives;begin();});
+  $('sound').addEventListener('click',()=>{sound=!sound;$('sound').textContent=sound?'♫ Som: ligado':'♫ Som: desligado';if(sound&&active&&!paused)startBgMusic();else stopBgMusic();});
+  document.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>{diff=b.dataset.d;document.querySelectorAll('[data-d]').forEach(q=>q.classList.toggle('active',q===b));}));
+  document.addEventListener('keydown',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[k]=true;if(e.key==='Escape'&&active)$('pause').click();});
+  document.addEventListener('keyup',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=false;});
+  document.querySelectorAll('[data-m]').forEach(b=>{
+    const dir=b.dataset.m;
+    const down=e=>{e.preventDefault();touch[dir]=true;};
+    const up=e=>{e.preventDefault();touch[dir]=false;};
+    b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointerleave',up);b.addEventListener('pointercancel',up);
+  });
+
+  // Desenha a praça no fundo do menu apenas quando o jogo é iniciado.
+  drawIsometricCity(x);
+})();
+</script>
+</body>
+</html>
